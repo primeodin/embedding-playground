@@ -52,6 +52,8 @@ Three mysteries go away once you run this playground yourself:
 - why the same text always embeds the same way offline (deterministic mock = testable teaching)
 - why ranking by cosine on a frozen doc bank beats vibes when you explain “nearest neighbor”
 
+Deeper shop note: **[why cosine (not raw dot / Euclidean)](docs/why-cosine.md)** — hand-worked 2-D trap where a 10× longer vector looks “more similar” until you normalize.
+
 ## The whole loop, in five lines
 
 1. Fix a tiny document bank (shop/garage sentences with stable ids).
@@ -105,6 +107,8 @@ src/embedding_playground/
   embed.py     # mock_embed, cosine, MockEmbedder, OpenAIEmbedder
   rank.py      # rank_docs → Hit list
   cli.py       # argparse table / JSON
+docs/
+  why-cosine.md  # hand-worked cosine vs raw-dot / Euclidean trap
 tests/         # pytest — mock path only
 scripts/smoke.sh
 ```
