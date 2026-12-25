@@ -70,6 +70,19 @@ def test_rank_brakes_query_wins():
     assert scores == sorted(scores, reverse=True)
 
 
+@pytest.mark.parametrize(
+    "query, expected",
+    [
+        ("squeaky door hinge needs oil", "hinge"),
+        ("windshield wipers leave streaks on the glass", "wipers"),
+    ],
+)
+def test_rank_new_shop_docs(query, expected):
+    hits = rank_docs(query, MockEmbedder())
+    assert hits[0].doc.id == expected
+    assert hits[0].score > hits[1].score
+
+
 def test_rank_covers_full_bank():
     hits = rank_docs("anything", MockEmbedder())
     assert len(hits) == len(DOC_BANK)
@@ -129,7 +142,7 @@ def test_cli_subprocess_mock():
 
 
 def test_doc_bank_size():
-    assert 6 <= len(DOC_BANK) <= 8
+    assert 8 <= len(DOC_BANK) <= 12
     ids = [d.id for d in DOC_BANK]
     assert len(ids) == len(set(ids))
     for d in DOC_BANK:
