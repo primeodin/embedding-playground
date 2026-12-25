@@ -21,6 +21,8 @@ DOC_BANK: tuple[Doc, ...] = (
     Doc("filter", "Swap the furnace filter every ninety days."),
     Doc("wiring", "Tape the wire nuts and tuck them into the box."),
     Doc("washer", "Top off the washer fluid before a dusty job site."),
+    Doc("hinge", "A drop of oil quiets a squeaky door hinge."),
+    Doc("wipers", "Worn wipers leave streaks across the windshield."),
 )
 
 DEFAULT_QUERY = "spongy brakes after a pad change — need to bleed the lines"

@@ -19,8 +19,8 @@ python -m embedding_playground --mock --json
 
 ```text
 # pytest
-..................                                                       [100%]
-18 passed
+....................                                                     [100%]
+20 passed
 
 # mock nearest neighbors
 [mock] nearest neighbors — query: 'spongy brakes after a pad change — need to bleed the lines'
@@ -32,9 +32,11 @@ rank   score  id         text
 3     0.5693  drain      Snake the kitchen drain with a hanger, not a power auger.
 4     0.4724  washer     Top off the washer fluid before a dusty job site.
 5     0.4646  breaker    Reset the breaker after the short clears.
-6     0.4516  wiring     Tape the wire nuts and tuck them into the box.
-7     0.4304  filter     Swap the furnace filter every ninety days.
-8     0.2011  radiator   Tighten the radiator hose clamp before the next drive.
+6     0.4570  wipers     Worn wipers leave streaks across the windshield.
+7     0.4516  wiring     Tape the wire nuts and tuck them into the box.
+8     0.4304  filter     Swap the furnace filter every ninety days.
+9     0.4246  hinge      A drop of oil quiets a squeaky door hinge.
+10    0.2011  radiator   Tighten the radiator hose clamp before the next drive.
 ---------------------------------------------------------------------
 [mock] Winner: brakes (0.7312) — Bleed the brake lines until the fluid runs clear.
 Shop note: similar words land near each other — spongy brakes → bleed the lines.
@@ -81,7 +83,7 @@ Shop rule: keep the doc bank still while you tune the query. If you rewrite the 
 | Piece | What it does |
 | --- | --- |
 | **MockEmbedder** | Deterministic bag-of-words + char-bigram hash → 64-d unit vector. No network. |
-| **Doc bank** | Eight short shop lines: brakes, breaker, radiator, drain, tires, filter, wiring, washer. |
+| **Doc bank** | Ten short shop lines: brakes, breaker, radiator, drain, tires, filter, wiring, washer, hinge, wipers. |
 | **Default query** | Spongy brakes / bleed the lines → `brakes` should win. |
 | **`--live`** | Optional OpenAI embeddings behind a flag. Needs `OPENAI_API_KEY`. Tests never use it. |
 
@@ -118,7 +120,6 @@ scripts/smoke.sh
 New to pull requests? Start at [first-commit-ai](https://github.com/primeodin/first-commit-ai), then come back.
 
 - [#1 — ASCII similarity heatmap](https://github.com/primeodin/embedding-playground/issues/1)
-- [#2 — Expand the shop doc bank](https://github.com/primeodin/embedding-playground/issues/2)
 - [#3 — Optional 2D scatter of embeddings](https://github.com/primeodin/embedding-playground/issues/3)
 
 **Shipped:** [`docs/why-cosine.md`](docs/why-cosine.md) — hand-worked cosine vs raw-dot / Euclidean trap.
